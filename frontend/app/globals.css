@@ -27,6 +27,9 @@
   --color-black: #0b0b0b;
   --color-white: #fff;
   --color-brand: #f50;
+  --color-brand-sky: #38BDF8;
+  --color-brand-dark: #050505;
+  --color-brand-panel: #0F110E;
   --color-blue: #0052ff;
   --color-yellow: #cdea19;
   --color-gray-50: #f6f6f8;
@@ -42,4 +45,304 @@
   --color-gray-950: #13141b;
 
   --default-transition-duration: 250ms;
+}
+
+/* Keyframe Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes beam {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sonar-wave {
+  0% {
+    r: 10px;
+    opacity: 0.8;
+    stroke-width: 1px;
+  }
+  100% {
+    r: 80px;
+    opacity: 0;
+    stroke-width: 0px;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float-subtle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes beam-vertical {
+  0% {
+    top: -20%;
+    opacity: 0;
+    height: 10%;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    top: 120%;
+    opacity: 0;
+    height: 10%;
+  }
+}
+
+@keyframes progress-beam {
+  0% {
+    width: 0%;
+    left: 16%;
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    width: 68%;
+    opacity: 1;
+  }
+  100% {
+    width: 68%;
+    left: 16%;
+    opacity: 0;
+  }
+}
+
+@keyframes step-glow {
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(10, 10, 10, 1);
+    transform: scale(1);
+  }
+  15%,
+  45% {
+    border-color: rgba(56, 189, 248, 0.5);
+    color: #38bdf8;
+    background-color: rgba(56, 189, 248, 0.08);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes border-spin {
+  to {
+    --gradient-angle: 360deg;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+}
+
+/* Animation Utility Classes */
+.animate-beam {
+  animation: beam 3s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 12s linear infinite;
+}
+
+.animate-spin-slow-reverse {
+  animation: spin 15s linear infinite reverse;
+}
+
+.animate-pulse-fast {
+  animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-sonar {
+  animation: sonar-wave 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-float-subtle {
+  animation: float-subtle 4s ease-in-out infinite;
+}
+
+.animate-beam-vertical {
+  animation: beam-vertical 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-pipeline-beam {
+  animation: progress-beam 4.5s infinite linear;
+}
+
+.animate-step-1 {
+  animation: step-glow 4.5s infinite;
+}
+
+.animate-step-2 {
+  animation: step-glow 4.5s infinite 1.5s;
+}
+
+.animate-step-3 {
+  animation: step-glow 4.5s infinite 3s;
+}
+
+.animate-border-spin {
+  animation: border-spin 2.5s linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 4s linear infinite;
+}
+
+.animate-breathe {
+  animation: breathe 4.5s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom @property for shiny CTA button animations */
+@property --gradient-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --gradient-angle-offset {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --gradient-percent {
+  syntax: "<percentage>";
+  initial-value: 20%;
+  inherits: false;
+}
+
+@property --gradient-shine {
+  syntax: "<color>";
+  initial-value: #38BDF8;
+  inherits: false;
+}
+
+/* Body styling */
+body {
+  background-color: transparent;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Text glow effect */
+.text-glow {
+  text-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+}
+
+/* Grid background with radial mask */
+.grid-bg {
+  background-size: 100px 200px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+/* Monotone logo effect */
+.monotone-logo {
+  filter: grayscale(100%) brightness(150%) contrast(0.5);
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.monotone-logo:hover {
+  opacity: 1;
+  filter: grayscale(100%) brightness(200%);
+}
+
+/* SVG beam line animation */
+.beam-line {
+  stroke-dasharray: 80 1000;
+  stroke-linecap: round;
+}
+
+/* Mask gradient for marquee */
+.mask-gradient-fade {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Animation delay utilities */
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+.delay-2000 {
+  animation-delay: 2s;
+}
+
+/* Spotlight card with mouse tracking */
+.spotlight-card {
+  --mouse-x: 0px;
+  --mouse-y: 0px;
+}
+
+/* Shared Border Gradient */
+[style*="--border-gradient"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: var(--border-radius-before, inherit);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background: var(--border-gradient);
+  pointer-events: none;
 }

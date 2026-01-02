@@ -15,6 +15,11 @@ export default {
       colors: {
         black: '#0d0e12',
         white: '#fff',
+        brand: {
+          sky: '#38BDF8',
+          dark: '#050505',
+          panel: '#0F110E',
+        },
         cyan: {
           50: '#e7fefe',
           100: '#c5fcfc',
@@ -96,7 +101,11 @@ export default {
       },
       fontFamily: {
         sans: ['var(--font-inter)'],
-        mono: ['var(--font-ibm-plex-mono)'],
+        serif: ['var(--font-newsreader)'],
+        mono: ['var(--font-geist-mono)', 'var(--font-ibm-plex-mono)'],
+      },
+      backgroundImage: {
+        'radial-glow': 'radial-gradient(circle at 70% 50%, rgba(56, 189, 248, 0.25) 0%, rgba(5, 5, 5, 0) 60%)',
       },
     },
   },
